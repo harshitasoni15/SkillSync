@@ -1,0 +1,12 @@
+{
+  "name": "skillsync",
+  "private": true,
+  "scripts": {
+    "install:all": "npm.cmd --prefix server install && npm.cmd --prefix client install",
+    "server": "npm.cmd --prefix server start",
+    "server:dev": "npm.cmd --prefix server run dev",
+    "client": "npm.cmd --prefix client run dev",
+    "build": "npm.cmd --prefix client run build",
+    "test": "npm.cmd --prefix server test"
+  }
+}
