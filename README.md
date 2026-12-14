@@ -1,99 +1,176 @@
 # SkillSync – Job & Internship Application Tracker
 
-SkillSync is a full-stack MERN application for organizing job and internship applications. It combines application CRUD, a persistent Kanban pipeline, dashboard metrics, calendar events, analytics, filtering, and profile preferences in a polished responsive interface.
+SkillSync is a full-stack MERN application designed to help students and job seekers organize and track their job and internship applications in one place.
 
-## Problem statement
+Instead of managing applications through spreadsheets or scattered notes, SkillSync provides a centralized dashboard to monitor application progress, manage important dates, track interviews, and analyze application activity.
 
-Job seekers commonly track opportunities across spreadsheets and notes, making status, dates, priorities, and follow-ups difficult to manage. SkillSync centralizes the process and persists every application in MongoDB.
+## Features
 
-## Key features
+- **Application Management:** Add, view, edit, and delete job and internship applications.
+- **Application Tracking:** Track applications through Applied, Assessment, Interview, Offered, Rejected, and Withdrawn statuses.
+- **Dashboard:** View application statistics and recent application activity.
+- **Kanban Board:** Visualize application progress and move applications between stages using drag and drop.
+- **Search and Filters:** Find applications using search, status, priority, and job-type filters.
+- **Calendar:** Keep track of upcoming interviews and follow-up dates.
+- **Analytics:** View application statistics based on status, job type, priority, and application activity.
+- **Priority Management:** Organize opportunities by Low, Medium, and High priority.
+- **Responsive Interface:** Access the application through a responsive user interface.
+- **Profile Preferences:** Manage local profile and theme preferences.
 
-- Create, view, edit, and delete applications
-- Search and filter by status, priority, and job type
-- Sort applications by date or company
-- Drag application cards between Kanban stages
-- Dynamic dashboard statistics and charts
-- Interview and follow-up calendar
-- Status, job type, priority, and conversion analytics
-- Loading, empty, validation, success, and error states
-- Responsive desktop and mobile navigation
-- Local profile and theme preference settings
+## Tech Stack
 
-## Technology stack
-
-- React 19, Vite, React Router
-- Axios and Lucide React
+### Frontend
+- React 19
+- Vite
+- React Router
+- Axios
 - Recharts
-- Native HTML5 drag-and-drop for Kanban cards
-- Node.js and Express
-- MongoDB and Mongoose
-- Express Validator
-- Jest and Supertest
+- Lucide React
+- CSS
 
-## MERN architecture
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- Express Validator
+
+### Testing and Development
+- Jest
+- Supertest
+- Postman
+- Git and GitHub
+
+## Application Architecture
+
+SkillSync follows a client-server architecture.
 
 ```text
-React client -> Axios API service -> Express routes/controllers -> Mongoose models -> MongoDB
+        React Frontend
+              |
+            Axios
+              |
+        Express REST API
+              |
+       Routes & Controllers
+              |
+       Mongoose Data Models
+              |
+           MongoDB
 ```
 
-The API remains independent from the interface and exposes consistent JSON responses.
+The frontend communicates with the backend through REST API endpoints. The backend handles application logic, validates incoming data, and interacts with MongoDB through Mongoose.
 
-## Folder structure
+## Project Structure
 
 ```text
 SkillSync/
-  client/
-    src/
-      services/api.js
-      App.jsx
-      main.jsx
-      index.css
-  server/
-    src/
-      config/db.js
-      controllers/
-      middleware/
-      models/
-      routes/
-      app.js
-      server.js
-    .env.example
-  README.md
-  package.json
+│
+├── client/
+│   ├── src/
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── app.js
+│   │   └── server.js
+│   └── package.json
+│
+├── package.json
+└── README.md
 ```
 
-## Database schema
+## Database Model
 
-The `Application` model stores:
+The application uses MongoDB to store job and internship application details.
 
-- `companyName`, `jobRole`, `status`, `applicationDate`
-- `companyWebsite`, `jobDescription`, `jobUrl`
-- `jobType`, `location`, `workMode`, `salary`, `priority`
-- `interviewDate`, `followUpDate`, `notes`
-- Mongoose `createdAt` and `updatedAt`
+The Application model includes:
 
-Indexes support company/role text retrieval and status/priority/date queries.
+| Field | Description |
+|---|---|
+| companyName | Name of the company |
+| jobRole | Position applied for |
+| status | Current application status |
+| applicationDate | Date of application |
+| companyWebsite | Company website |
+| jobDescription | Job description |
+| jobUrl | Job posting link |
+| jobType | Internship, Full-time, Part-time, or Contract |
+| location | Job location |
+| workMode | Remote, Hybrid, or On-site |
+| salary | Salary or stipend details |
+| priority | Low, Medium, or High |
+| interviewDate | Scheduled interview date |
+| followUpDate | Follow-up date |
+| notes | Additional application notes |
 
-## API endpoints
+The model also uses Mongoose timestamps to maintain creation and update dates.
 
-| Method | Endpoint | Purpose |
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/health` | Server and database health |
-| GET | `/api/applications` | Search/filter/sort/paginate applications |
-| GET | `/api/applications/:id` | Fetch one application |
+| GET | `/api/health` | Check server and database health |
+| GET | `/api/applications` | Retrieve applications |
+| GET | `/api/applications/:id` | Retrieve a specific application |
 | POST | `/api/applications` | Create an application |
 | PUT | `/api/applications/:id` | Update an application |
-| PATCH | `/api/applications/:id/status` | Change application status |
+| PATCH | `/api/applications/:id/status` | Update application status |
 | DELETE | `/api/applications/:id` | Delete an application |
-| GET | `/api/dashboard/stats` | Dynamic statistics |
-| GET | `/api/dashboard/recent` | Five most recent applications |
-| GET | `/api/dashboard/activity` | Recent submission activity |
-| GET | `/api/analytics` | Aggregated analytics |
-| GET | `/api/events` | Interview and follow-up events |
+| GET | `/api/dashboard/stats` | Retrieve dashboard statistics |
+| GET | `/api/dashboard/recent` | Retrieve recent applications |
+| GET | `/api/dashboard/activity` | Retrieve application activity |
+| GET | `/api/analytics` | Retrieve application analytics |
+| GET | `/api/events` | Retrieve interview and follow-up events |
 
-## Environment variables
+## Getting Started
 
-Create `server/.env` using `server/.env.example`:
+Follow these steps to run SkillSync locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js (20.19+ or 22.12+)
+- npm
+- MongoDB (local installation or MongoDB Atlas account)
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/harshitasoni15/SkillSync.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd SkillSync
+```
+
+### 2. Install Dependencies
+
+Install the backend and frontend dependencies:
+
+```bash
+npm.cmd run install:all
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the `server` folder:
 
 ```env
 PORT=5000
@@ -101,92 +178,101 @@ MONGODB_URI=mongodb://127.0.0.1:27017/skillsync
 CLIENT_URL=http://localhost:5173
 ```
 
-For a hosted MongoDB deployment, replace `MONGODB_URI` with the deployment connection string.
+If you are using MongoDB Atlas, replace the MongoDB URI with your connection string.
 
-Optional frontend environment file:
+Optionally, create a `.env` file inside the `client` folder:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Copy `client/.env.example` to `client/.env` when a different API URL is required.
+### 4. Start the Backend
 
-## Installation and execution
+Open a terminal in the project root and run:
 
-Prerequisites: Node.js 18+, npm, and MongoDB.
-
-```powershell
-npm.cmd run install:all
+```bash
 npm.cmd run server:dev
+```
+
+The backend will run at:
+
+`http://localhost:5000`
+
+### 5. Start the Frontend
+
+Open a second terminal in the project root and run:
+
+```bash
 npm.cmd run client
 ```
 
-Open `http://localhost:5173`. The API runs at `http://localhost:5000`.
+The frontend will run at:
 
-Production frontend build:
+`http://localhost:5173`
 
-```powershell
-npm.cmd run build
-```
+Open the frontend URL in your browser to access SkillSync.
 
 ## Testing
 
-Run the backend Jest/Supertest suite:
+Run the backend automated tests:
 
-```powershell
+```bash
 npm.cmd test
 ```
 
-Additional manual workflows should be verified in the browser and with Postman:
+Build the frontend for production:
 
-1. Create, edit, open, and delete applications.
-2. Search and apply status, priority, and job-type filters.
-3. Drag cards and refresh the Kanban page.
-4. Verify dashboard, analytics, and calendar values against MongoDB records.
-5. Submit invalid required fields and invalid ObjectIds.
+```bash
+npm.cmd run build
+```
 
-## Conversion metrics
+The application should also be manually tested for:
 
-- Interview conversion rate = applications currently in Interview divided by all applications.
-- Offer conversion rate = applications currently in Offered divided by all applications.
-- A zero denominator returns `0%` in both the API and UI; this avoids misleading percentages.
+- Creating, editing, and deleting applications.
+- Searching and filtering applications.
+- Changing application statuses.
+- Moving cards across Kanban stages.
+- Checking dashboard statistics and analytics.
+- Viewing interview and follow-up events.
+- Validating form inputs and handling API errors.
 
-## Screenshots
+Record the actual test results after running these checks.
 
-Add screenshots of the dashboard, application table, Kanban board, calendar, analytics, and settings pages after running the application.
+## Current Limitations
 
-## Known limitations
+- Authentication and user-specific accounts are not implemented.
+- Profile preferences are stored locally in the browser.
+- Email and push notifications are not implemented.
+- MongoDB must be accessible for application data to persist.
+- The application is currently intended as a local technical-assessment project.
 
-- - Profile preferences are stored locally in the browser and are not synchronized to MongoDB.
-- The app does not send real email or push notifications.
-- The Kanban board uses native drag-and-drop.
-- MongoDB must be running or a valid hosted connection string must be configured.
-- Authentication is not included in this technical-assessment implementation.
+## Future Enhancements
 
-## Future improvements
+- User authentication and authorization.
+- Email and push notifications for interviews and follow-ups.
+- Resume and document attachments.
+- Advanced search and saved filters.
+- Expanded automated testing.
+- Deployment to cloud hosting platforms.
 
-- Add account authentication and user-specific application data
-- Send follow-up reminder notifications
-- Add file attachments and resume links
-- Introduce saved views and advanced search
-- Add server-side pagination controls
-- Add a larger automated test suite with an ephemeral MongoDB instance
+## AI-Assisted Development
 
-## AI-Assisted Development – Code0
+AI development tools were used as part of the project development process.
 
-Code0 was used while implementing this project. Activities completed in this workspace include:
+Document the actual activities completed with Code0, including:
 
-1. **Task:** Inspect the workspace and scaffold the MERN structure.  
-   **Prompt/instruction:** Build a complete SkillSync MERN application from the supplied technical specification.  
-   **Assistance:** Code0 initialized separate React and Express projects and created the backend/frontend architecture.  
-   **Independent verification:** Verified Node/npm availability, repository state, module startup, and the Vite production build.
+- The task or feature worked on.
+- The prompt or instruction provided.
+- How the AI tool assisted with implementation.
+- Changes made after reviewing the generated code.
+- How the implementation was independently tested.
 
-2. **Task:** Implement the REST API and MongoDB model.  
-   **Prompt/instruction:** Use Mongoose, Express Validator, centralized error handling, and dynamic dashboard/analytics routes.  
-   **Assistance:** Code0 created the application schema, CRUD controllers, event aggregation, analytics aggregation, and health endpoint.  
-   **Independent verification:** Loaded backend modules and ran Supertest validation/health tests.
+Only include activities and test results that you personally completed and verified.
 
-3. **Task:** Build the responsive SaaS interface.  
-   **Prompt/instruction:** Replace the Vite starter with a modern SkillSync dashboard and all specified routes.  
-   **Assistance:** Code0 generated the layout, application modal/table, Kanban board, calendar, analytics charts, and settings UI.  
-   **Independent verification:** Corrected a CSS syntax issue found by the build and ran `npm run build` successfully.
+## Author
+
+**Harshita Soni**
+
+GitHub: [harshitasoni15](https://github.com/harshitasoni15)
+
+**Project Repository:** [SkillSync](https://github.com/harshitasoni15/SkillSync)
